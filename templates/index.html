@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarEase - Find Your Scholarship</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-5 py-3">
+    <a class="navbar-brand fw-bold fs-3" href="/">
+        🎓 ScholarEase
+    </a>
+
+    <div class="ms-auto d-flex align-items-center gap-4">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/scholarships" class="nav-link">Scholarships</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+
+        <a href="/login" class="btn btn-outline-primary px-4">Login</a>
+        <a href="/register">Register</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+                <p class="welcome-text">WELCOME TO SCHOLAREASE</p>
+
+                <h1 class="hero-title">
+                    Find Your Dream<br>
+                    Scholarship with<br>
+                    <span>ScholarEase</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore scholarships, check your eligibility
+                    and take a step towards your bright future.
+                </p>
+
+                <!-- SEARCH BAR WITH VOICE SEARCH -->
+                <form action="/scholarships" method="GET" class="search-box">
+                    <input
+                        type="text"
+                        id="scholarshipSearch"
+                        name="q"
+                        placeholder="Search scholarships..."
+                    >
+<button type="button"
+        class="voice-btn"
+        onclick="startVoiceSearch()"
+        aria-label="Voice search">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+        <path d="M5 10a7 7 0 0 0 14 0"></path>
+        <path d="M12 17v5"></path>
+        <path d="M8 22h8"></path>
+    </svg>
+</button>
+
+                </form>
+
+                <p class="search-hint">
+                    Search scholarships using text or voice.
+                </p>
+
+            </div>
+
+            <div class="col-md-5 text-center">
+                <div class="hero-illustration">
+                    <div class="illustration-icon">🎓</div>
+                    <h2>Your Future</h2>
+                    <p>Our Support</p>
+                    <div class="book-icon">📚</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SCHOLARSHIP CATEGORIES -->
+<section class="category-section container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="section-title">Explore Scholarship Categories</h2>
+        <p>Find the right financial support for your education.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <div class="category-icon">🏛️</div>
+                <h4>Government</h4>
+                <p>Explore government scholarship opportunities.</p>
+                <a href="/scholarships?category=government">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <div class="category-icon">🏢</div>
+                <h4>Private</h4>
+                <p>Discover scholarships offered by private organizations.</p>
+                <a href="/scholarships?category=private">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <div class="category-icon">🏆</div>
+                <h4>Merit-Based</h4>
+                <p>Find scholarships based on academic performance.</p>
+                <a href="/scholarships?category=merit">Explore →</a>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="category-card">
+                <div class="category-icon">🤝</div>
+                <h4>Need-Based</h4>
+                <p>Discover financial assistance opportunities.</p>
+                <a href="/scholarships?category=need">Explore →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY SCHOLAREASE -->
+<section class="why-section text-center py-5">
+    <div class="container">
+        <h2>Why Choose ScholarEase?</h2>
+        <p>
+            One platform to explore scholarships and manage
+            your scholarship application activities.
+        </p>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <h3>🔍</h3>
+                <h5>Easy Search</h5>
+                <p>Find scholarship information easily.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h3>🎯</h3>
+                <h5>Eligibility Check</h5>
+                <p>Discover opportunities matching your details.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h3>🔔</h3>
+                <h5>Deadline Reminders</h5>
+                <p>Stay informed about application deadlines.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer text-center py-4">
+    <h4>🎓 ScholarEase</h4>
+    <p>Dream • Search • Apply</p>
+    <p>© 2026 ScholarEase. All Rights Reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+<!-- #endregion -->
